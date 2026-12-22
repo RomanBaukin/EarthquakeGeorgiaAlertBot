@@ -22,3 +22,15 @@ describe("ADMIN_IDS", () => {
     expect(parseEnv({ ...base, ADMIN_IDS: "42,abc,,4.5,-7" }).ADMIN_IDS).toEqual([42, -7]);
   });
 });
+
+describe("обязательные переменные", () => {
+  it("падает без BOT_TOKEN", () => {
+    expect(() => parseEnv({ ...base, BOT_TOKEN: undefined })).toThrow();
+    expect(() => parseEnv({ ...base, BOT_TOKEN: "" })).toThrow();
+  });
+
+  it("подставляет SOURCE_URL по умолчанию и отвергает не-URL", () => {
+    expect(parseEnv(base).SOURCE_URL).toBe("https://ies.iliauni.edu.ge/?page_id=183&lang=en");
+    expect(() => parseEnv({ ...base, SOURCE_URL: "не ссылка" })).toThrow();
+  });
+});
